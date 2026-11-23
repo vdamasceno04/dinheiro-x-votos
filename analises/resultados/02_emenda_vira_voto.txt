@@ -1,0 +1,38 @@
+HIPÓTESE A — onde mandou emenda, o deputado ganhou mais voto de 2022 para 2026?
+painel: 416 deputados, 150,216 pares; 27,155 pares com emenda
+estrato = deputado × decil da fatia 2022 × terço de tamanho do município; ATT em pontos percentuais de fatia da cidade; IC 95% bootstrap por deputado
+
+0. Comparação ingênua (sem estrato)
+   ganho médio com emenda:  +0.93 p.p.
+   ganho médio sem emenda:  +0.04 p.p.
+
+1. Efeito médio (ATT)
+   todas as emendas                        +2.25 p.p.  [+1.97, +2.54]   n=25,298
+   sensibilidade: índice de reduto         +1.77 lq    [+1.53, +2.04]   n=25,298
+
+2. Por força em 2022 (índice de reduto 2022)
+   lq22 < 0,5                              +2.28 p.p.  [+1.95, +2.63]   n=9,293
+   lq22 0,5–1                              +1.72 p.p.  [+1.46, +2.01]   n=3,838
+   lq22 1–2                                +1.98 p.p.  [+1.71, +2.27]   n=3,713
+   lq22 2–4                                +2.88 p.p.  [+2.47, +3.33]   n=2,993
+   lq22 >= 4                               +2.43 p.p.  [+1.76, +3.17]   n=5,461
+
+3. Dose: R$ por eleitor (terços: até R$ 28, até R$ 90, acima)
+   dose baixo                              +0.43 p.p.  [+0.35, +0.50]   n=8,743
+   dose médio                              +1.28 p.p.  [+1.09, +1.48]   n=8,503
+   dose alto                               +5.27 p.p.  [+4.65, +5.94]   n=8,052
+
+4. Forma de transferência (>= 50% do valor)
+   mais emenda Pix                         +2.83 p.p.  [+2.34, +3.33]   n=8,096
+   mais com finalidade definida            +1.98 p.p.  [+1.74, +2.25]   n=17,202
+
+5. Momento do pagamento
+   > 50% pago em 2026 (ano da eleição)     +2.55 p.p.  [+2.19, +2.94]   n=8,563
+   <= 50% pago em 2026                     +2.10 p.p.  [+1.81, +2.43]   n=16,735
+   nada pago em 2026                       +0.88 p.p.  [+0.66, +1.08]   n=11,543
+
+6. Resultado do deputado em 2026
+   eleito por qp                           +2.45 p.p.  [+2.07, +2.88]   n=15,106
+   suplente                                +1.54 p.p.  [+1.12, +2.02]   n=6,112
+   eleito por média                        +3.02 p.p.  [+2.14, +4.06]   n=3,124
+   não eleito                              +1.28 p.p.  [+0.80, +1.74]   n=956

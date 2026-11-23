@@ -16,6 +16,13 @@ python3 scripts/construir_rede.py    # ~2 min; regrava dados/processados/
 
 Para usar a rede, **não precisa baixar nada**: as tabelas estão em `dados/processados/`, que está no git.
 
+As análises estão em `analises/` (ver [`analises/LEIA-ME.md`](analises/LEIA-ME.md)):
+
+```bash
+python3 analises/01_dinheiro_segue_voto.py   # o dinheiro segue o voto de 2022? (~2 min)
+python3 analises/02_emenda_vira_voto.py      # onde mandou emenda, o deputado ganhou voto? (~2 s)
+```
+
 ## TODO
 
 - [ ] **Buscar os votos de 2026 do Amapá.** O arquivo de votação de 2026 do TSE ainda não traz os votos para
@@ -32,6 +39,8 @@ dados/
   intermediarios/           cache da agregação dos votos (fora do git)
   processados/              tabelas da rede — ver dados/processados/LEIA-ME.md
 scripts/                    download dos dados e construção da rede
+analises/                   base comum (painel, índice de reduto, backbone, modelo nulo) e análises
+  resultados/               relatórios gerados pelas análises
 ```
 
 ## Fontes (todas públicas, sem login)

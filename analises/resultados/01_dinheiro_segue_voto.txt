@@ -1,0 +1,61 @@
+HIPÓTESE B — o dinheiro segue o voto de 2022?
+painel: 416 deputados, 25 UFs, 150,216 pares deputado × município da UF
+reduto = índice de reduto 2022 >= 2.0 (fatia no município >= 2.0× a fatia no estado)
+modelo nulo: curveball dentro de cada UF, 500 amostras
+
+1. Fração de pares que são reduto 2022
+   entre os pares financiados:     34.8%
+   entre os pares não financiados: 6.3%
+   fatia do R$ que cai em reduto:  47.1%
+
+2. Arestas de dinheiro que caem em reduto do próprio deputado
+   observado: 9,453 de 27,155 (34.8%)
+   nulo:      3,830 ± 43 (14.1%)
+   razão observado/nulo: 2.47   z = 130.5   (nenhuma amostra nula chegou ao observado: True)
+
+3. Por deputado (sobreposição entre municípios financiados e redutos 2022)
+   Jaccard mediano: 0.23   fatia mediana do R$ em reduto: 44.7%
+   deputados acima do nulo (p < 0,05): 298 de 416 (71.6%)
+   deputados abaixo do nulo (mandam para fora dos redutos, z < -2): 0
+
+4. Por UF
+    arestas  em_reduto_obs  em_reduto_nulo  razao      z
+MG     4294           1851          426.98   4.34  78.40
+BA     1656            734          198.47   3.70  44.38
+PB      543            230           77.54   2.97  20.83
+PR     2211            905          337.97   2.68  39.90
+MA      549            196           74.62   2.63  16.96
+SP     5346           1703          718.93   2.37  46.91
+PI      431            195           83.67   2.33  16.46
+CE      711            229          105.25   2.18  15.74
+PE      670            186           86.57   2.15  13.62
+RS     4031           1482          694.32   2.13  43.77
+AL      146             41           20.22   2.03   6.90
+GO     1287            404          215.63   1.87  19.03
+SE      224             67           36.47   1.84   7.94
+RN      500            106           58.48   1.81  10.14
+SC     1389            407          227.32   1.79  17.54
+PA      596            179          101.25   1.77  11.39
+RJ      938            227          136.21   1.67  12.55
+AM      156             66           40.02   1.65   7.18
+MT      262             59           37.75   1.56   5.20
+TO      207             31           21.73   1.43   3.38
+MS      350             61           47.88   1.27   3.51
+ES      284             45           37.99   1.18   2.89
+AC       55              4            3.62   1.10   0.50
+RO      251             40           36.22   1.10   2.43
+RR       68              5            4.88   1.02   0.13
+
+5. Deputados que menos seguem o próprio voto (menor z)
+                               nome  uf partido  n_financiados  n_redutos  n_ambos  ambos_nulo    z
+id_camara                                                                                          
+220527                   Jack Rocha  ES      PT             64          3        2         2.7 -1.4
+220536         Zé Haroldo Cathedral  RR   UNIÃO             13          3        2         2.6 -1.2
+227310               Silvio Antonio  MA      PL             32          6        0         1.0 -1.1
+220561            Delegada Katarina  SE     PSD             41          4        1         2.0 -1.1
+204553     Pastor Sargento Isidório  BA  AVANTE             11         14        0         0.5 -0.8
+178905                 Fabio Garcia  MT   UNIÃO              1         28        0         0.3 -0.6
+220606                      Reimont  RJ      PT             13          1        0         0.2 -0.5
+220649            Delegado da Cunha  SP   UNIÃO             48          1        0         0.2 -0.5
+141464     José Airton Félix Cirilo  CE      PT             33         23        3         3.7 -0.4
+230768                   Zé Adriano  AC      PP              6          2        0         0.1 -0.4
