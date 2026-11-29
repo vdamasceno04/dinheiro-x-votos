@@ -1,5 +1,5 @@
 """Base comum das análises: carrega a rede, monta o painel deputado × município e traz as
-ferramentas que quase toda análise usa (índice de reduto, backbone e modelo nulo).
+ferramentas que quase toda análise usa (voto forte, backbone e modelo nulo).
 
 Uso (os scripts em analises/ importam direto):
     from base import carregar, painel
@@ -12,6 +12,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from voto_forte import classificar
+
 RAIZ = Path(__file__).resolve().parent.parent
 PROC = RAIZ / "dados" / "processados"
 RESULTADOS = Path(__file__).resolve().parent / "resultados"
@@ -21,10 +23,6 @@ UFS_FORA = {
     "AP": "sem votos de deputado federal no arquivo do TSE 2026",
     "DF": "um município só; o dinheiro 'municipal' dos deputados do DF vai para outros estados",
 }
-
-# Um município é reduto do deputado quando a fatia dele ali é pelo menos LIMIAR_REDUTO vezes a fatia no estado
-LIMIAR_REDUTO = 2.0
-
 
 # ---------------------------------------------------------------------------
 # Carga
@@ -39,24 +37,6 @@ def carregar() -> dict[str, pd.DataFrame]:
         "v22": pd.read_csv(PROC / "arestas_voto_2022.csv", dtype=ids),
         "v26": pd.read_csv(PROC / "arestas_voto_2026.csv", dtype=ids),
     }
-
-
-# ---------------------------------------------------------------------------
-# Índice de reduto
-# ---------------------------------------------------------------------------
-def indice_reduto(voto: pd.DataFrame, mun: pd.DataFrame, ano: int) -> pd.Series:
-    """Quociente locacional: fatia do deputado no município ÷ fatia do deputado no estado.
-
-    1 = o deputado vai ali como vai no estado todo; 3 = três vezes melhor que a média dele.
-    Corrige o problema da camada voto ser quase completa: todo deputado tem algum voto em quase
-    todo município do estado, então o que importa é onde ele vai acima da própria média.
-    """
-    validos = mun.set_index("cd_ibge")[f"votos_validos_{ano}"]
-    validos_uf = mun.groupby("uf")[f"votos_validos_{ano}"].sum()
-    votos_dep = voto.groupby("id_camara").votos.transform("sum")
-    fatia_estado = votos_dep / voto.uf.map(validos_uf)
-    fatia_mun = voto.votos / voto.cd_ibge.map(validos)
-    return fatia_mun / fatia_estado
 
 
 # ---------------------------------------------------------------------------
@@ -85,8 +65,9 @@ def painel(d: dict[str, pd.DataFrame] | None = None) -> pd.DataFrame:
       valor, valor_pix, valor_finalidade, valor_pago_<ano>, n_emendas   camada dinheiro (0 = não mandou)
       recebeu            mandou pelo menos R$ 1 de emenda ao município
       s22, s26           fatia_cidade em 2022 e 2026 (0 = nenhum voto)
-      lq22, lq26         índice de reduto (quociente locacional) em 2022 e 2026
-      reduto22, reduto26 lq >= LIMIAR_REDUTO
+      z22, z26           desvios acima (ou abaixo) do acaso, ver voto_forte.py
+      classe22, classe26 favorável / indiferente / rejeição (as três classes da aula 3)
+      forte22, forte26   voto forte: classe favorável (acima de 3 desvios do acaso)
       delta              s26 - s22 (ganho de fatia do deputado no município)
       tamanho            votos válidos para dep. federal no município em 2022 (aproximação da população)
       reais_por_eleitor  valor / tamanho
@@ -103,17 +84,20 @@ def painel(d: dict[str, pd.DataFrame] | None = None) -> pd.DataFrame:
                 "valor_pago_2024", "valor_pago_2025", "valor_pago_2026", "n_emendas"]
     pares = pares.merge(din[["id_camara", "cd_ibge", *cols_din]], on=["id_camara", "cd_ibge"], how="left")
 
+    pares[cols_din] = pares[cols_din].fillna(0)
     for ano in (2022, 2026):
-        v = d[f"v{ano % 100}"].copy()
-        v[f"lq{ano % 100}"] = indice_reduto(v, mun, ano)
-        v = v.rename(columns={"fatia_cidade": f"s{ano % 100}"})
-        pares = pares.merge(v[["id_camara", "cd_ibge", f"s{ano % 100}", f"lq{ano % 100}"]],
-                            on=["id_camara", "cd_ibge"], how="left")
+        a = ano % 100
+        v = d[f"v{a}"]
+        pares = pares.merge(v[["id_camara", "cd_ibge", "votos", "fatia_cidade"]]
+                            .rename(columns={"fatia_cidade": f"s{a}"}), on=["id_camara", "cd_ibge"], how="left")
+        pares[["votos", f"s{a}"]] = pares[["votos", f"s{a}"]].fillna(0)
+        c = classificar(pares, v, mun, ano)
+        pares[f"z{a}"] = c.z
+        pares[f"classe{a}"] = c.classe
+        pares[f"forte{a}"] = c.classe == "favorável"
+        pares = pares.drop(columns="votos")
 
-    pares[cols_din + ["s22", "s26", "lq22", "lq26"]] = pares[cols_din + ["s22", "s26", "lq22", "lq26"]].fillna(0)
     pares["recebeu"] = pares.valor > 0
-    pares["reduto22"] = pares.lq22 >= LIMIAR_REDUTO
-    pares["reduto26"] = pares.lq26 >= LIMIAR_REDUTO
     pares["delta"] = pares.s26 - pares.s22
     pares["reais_por_eleitor"] = pares.valor / pares.tamanho.replace(0, np.nan)
     return pares
@@ -160,7 +144,7 @@ def curveball(linhas: list[set], rng: np.random.Generator, trocas_por_linha: int
         so_i, so_j = linhas[i] - linhas[j], linhas[j] - linhas[i]
         if not so_i or not so_j:
             continue
-        juntos = list(so_i | so_j)
+        juntos = sorted(so_i | so_j)  # ordenado: a ordem de um set de textos muda a cada execução
         rng.shuffle(juntos)
         comum = linhas[i] & linhas[j]
         linhas[i] = comum | set(juntos[:len(so_i)])

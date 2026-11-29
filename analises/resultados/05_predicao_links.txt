@@ -1,0 +1,213 @@
+PREDIÇÃO DE LINKS (aula de links): o que prevê onde vai o dinheiro e onde o voto forte nasce ou se perde?
+
+painel: 416 deputados, 150.209 pares deputado × município da UF (27.154 com emenda)
+pistas de estrutura: rede bipartida de voto forte de 2022 de cada UF (todos os deputados da legislatura que
+disputaram ali); entram como posição percentual dentro da UF
+AUC = chance de um par que tem o alvo ter nota maior que um par que não tem (0,5 = chute; 1 = acerto total)
+modelos: regressão logística treinada em 70% dos deputados e testada nos outros, 20 sorteios
+
+A REDE DE VOTO FORTE 2022 (base das pistas de estrutura)
+      deputados  municípios  ligações  comunidades (2+ nós)      Q
+  uf                                                              
+  AC          9          22        55                     5  0,299
+  AL         10         102       258                     6  0,300
+  AM         10          62       244                     4  0,171
+  BA         45         417      2706                     7  0,233
+  CE         34         184      1106                     5  0,255
+  ES         10          78       206                     5  0,275
+  GO         20         246      1004                     8  0,232
+  MA         32         217      1151                     8  0,249
+  MG         65         853      5679                     7  0,368
+  MS          8          79       226                     5  0,244
+  MT         13         142       383                     6  0,349
+  PA         18         144       709                     4  0,279
+  PB         16         223       645                     7  0,326
+  PE         27         185       902                     5  0,268
+  PI         11         224       636                     7  0,269
+  PR         40         399      2870                     4  0,344
+  RJ         57          92       945                     6  0,259
+  RN          9         167       312                     8  0,374
+  RO          9          52       113                     4  0,352
+  RR          9          15        45                     4  0,341
+  RS         35         497      3574                     7  0,228
+  SC         21         295      1428                     5  0,352
+  SE         12          75       236                     7  0,266
+  SP         90         645      7199                     6  0,263
+  TO         11         139       369                     6  0,308
+  modularidade Q do Louvain (aula 5): mediana 0,28, de 0,17 a 0,37
+  centralidade: Spearman entre PageRank e grau do município = 0,629 -> a pista usa o PageRank
+Leitura:
+- Na rede de voto forte, o Louvain separa cada estado em grupos de deputados e municípios com Q entre 0,17 e 0,37.
+  Os grupos são territórios eleitorais: deputados fortes nos mesmos municípios.
+
+P1. VOTO -> DINHEIRO: a rede de voto de 2022 prevê onde vai a emenda?
+  alvo: ter ligação de dinheiro (18,1% dos pares)
+  com voto forte em 2022: 49,9% recebem emenda; sem: 12,0%
+  das ligações de dinheiro, 44,5% vão para municípios de voto forte 2022 do deputado
+
+  Cada pista sozinha (sentido + : quanto maior a pista, mais provável o alvo; − : quanto maior, menos provável)
+  pista                                         AUC    sentido
+  peso da ligação em 2022
+    fatia 2022                                0,762    +
+    z 2022                                    0,675    +
+    voto forte 2022 (0/1)                     0,673    +
+  local
+    Jaccard (soma)                            0,619    +
+    vizinhos em comum                         0,601    +
+    Adamic-Adar                               0,601    +
+    alocação de recursos                      0,601    +
+  global
+    Katz                                      0,596    +
+    ligação preferencial                      0,562    +
+  meso-escala
+    mesma comunidade (Louvain)                0,585    +
+  centralidade
+    PageRank do município                     0,561    +
+
+  Famílias combinadas
+  modelo (regressão logística)                  AUC média   (menor a maior nos sorteios)
+    peso da ligação em 2022                   0,765       (0,738 a 0,782)
+    local                                     0,623       (0,607 a 0,647)
+    global                                    0,603       (0,576 a 0,628)
+    meso-escala                               0,584       (0,575 a 0,595)
+    centralidade                              0,563       (0,556 a 0,571)
+    estrutura (todas as famílias)             0,769       (0,746 a 0,784)
+
+Leitura:
+- A melhor pista sozinha é fatia 2022 (AUC 0,76): o deputado manda emenda para onde já tinha voto. É a análise 01 como predição de links.
+- Confirmação por modelo nulo (análise 01): 44,5% das emendas caem em voto forte 2022 do próprio deputado, contra 21,2% no sorteio que mantém os graus (razão 2,10).
+- Entre as famílias de estrutura, a que prevê melhor é 'peso da ligação em 2022' (AUC 0,76). Todas juntas: 0,77.
+- Fora o peso da própria ligação, a forma da rede também aponta o dinheiro: a melhor família é 'local' (AUC 0,62).
+
+P2. LINK NOVO: o que prevê onde nasce o voto forte de 2026?
+  pares que NÃO eram voto forte em 2022: 126.012; viraram voto forte em 2026: 10.985 (8,7%)
+  com emenda: 32,0% viraram (n = 15.079); sem emenda: 5,6% (n = 110.933)
+
+  Cada pista sozinha (sentido + : quanto maior a pista, mais provável o alvo; − : quanto maior, menos provável)
+  pista                                         AUC    sentido
+  peso da ligação em 2022
+    fatia 2022                                0,660    +
+    z 2022                                    0,597    +
+  local
+    alocação de recursos                      0,628    +
+    Jaccard (soma)                            0,627    +
+    Adamic-Adar                               0,627    +
+    vizinhos em comum                         0,625    +
+  global
+    Katz                                      0,621    +
+    ligação preferencial                      0,583    +
+  meso-escala
+    mesma comunidade (Louvain)                0,541    +
+  centralidade
+    PageRank do município                     0,505    +
+  dinheiro
+    R$ por eleitor                            0,682    +
+    recebeu emenda (0/1)                      0,675    +
+    hub do dinheiro                           0,508    +
+
+  Famílias combinadas
+  modelo (regressão logística)                  AUC média   (menor a maior nos sorteios)
+    peso da ligação em 2022                   0,669       (0,636 a 0,685)
+    local                                     0,634       (0,601 a 0,658)
+    global                                    0,632       (0,597 a 0,669)
+    meso-escala                               0,541       (0,527 a 0,556)
+    centralidade                              0,502       (0,479 a 0,515)
+    estrutura (todas as famílias)             0,711       (0,678 a 0,735)
+    dinheiro                                  0,686       (0,669 a 0,707)
+    estrutura + dinheiro                      0,793       (0,762 a 0,817)
+  ganho do dinheiro sobre a estrutura toda: +0,082 de AUC (de +0,064 a +0,100; positivo em 20 de 20 sorteios)
+
+Leitura:
+- Da estrutura de 2022, a família que melhor prevê onde nasce o voto forte é 'peso da ligação em 2022' (AUC 0,67); a melhor pista é fatia 2022 (0,66).
+- Fora o peso da própria ligação, a melhor família é 'local' (AUC 0,63): o voto forte nasce onde deputados parecidos já eram fortes.
+- O dinheiro sozinho prevê melhor que a melhor família de estrutura (AUC 0,69; melhor pista: R$ por eleitor, 0,68).
+- Somado a toda a estrutura, o dinheiro leva a AUC de 0,71 para 0,79, em deputados que o modelo não viu.
+  A camada dinheiro traz informação sobre o voto de 2026 que a rede de voto de 2022 não tem.
+
+  Mesma força em 2022: faixas do z de 2022 (1 = mais longe do voto forte) e fração que virou voto forte
+                     z de  z até sem emenda com emenda n com emenda
+  faixa do z 2022                                                  
+  1                -244,0  -16,2       4,6%      16,0%        2.217
+  2                 -16,2  -11,8       4,9%      24,9%        1.668
+  3                 -11,8   -9,3       4,7%      27,7%        1.519
+  4                  -9,3   -7,6       4,0%      29,6%        1.356
+  5                  -7,6   -6,2       4,3%      29,6%        1.217
+  6                  -6,2   -5,2       3,9%      31,7%        1.161
+  7                  -5,2   -4,2       4,3%      32,8%        1.032
+  8                  -4,2   -3,3       4,8%      35,7%        1.169
+  9                  -3,3   -1,8       6,2%      41,1%        1.337
+  10                 -1,8    3,9      14,6%      50,0%        2.403
+  com emenda > sem emenda em todas as 10 faixas: True; razão de 3,4× a 8,1×
+Leitura:
+- O dinheiro vai para onde o deputado já estava mais perto do voto forte (P1). Na comparação entre pares com a
+  mesma força em 2022, a ligação com emenda vira voto forte 3,4 a 8,1 vezes mais que a sem emenda.
+
+P3. LINK PERDIDO: o que prevê onde o voto forte de 2022 se perde em 2026?
+  pares voto forte em 2022: 24.197; perdidos em 2026: 8.734 (36,1%)
+  com emenda: 19,0% perdidos (n = 12.075); sem emenda: 53,1% (n = 12.122)
+
+  Cada pista sozinha (sentido + : quanto maior a pista, mais provável o alvo; − : quanto maior, menos provável)
+  pista                                         AUC    sentido
+  peso da ligação em 2022
+    z 2022                                    0,725    −
+    fatia 2022                                0,682    −
+  local
+    Jaccard (soma)                            0,544    −
+    alocação de recursos                      0,539    −
+    Adamic-Adar                               0,535    −
+    vizinhos em comum                         0,529    −
+  global
+    Katz                                      0,523    −
+    ligação preferencial                      0,521    +
+  meso-escala
+    mesma comunidade (Louvain)                0,555    −
+  centralidade
+    PageRank do município                     0,537    +
+  dinheiro
+    R$ por eleitor                            0,713    −
+    recebeu emenda (0/1)                      0,685    −
+    hub do dinheiro                           0,527    +
+
+  Famílias combinadas
+  modelo (regressão logística)                  AUC média   (menor a maior nos sorteios)
+    peso da ligação em 2022                   0,723       (0,695 a 0,741)
+    local                                     0,580       (0,549 a 0,608)
+    global                                    0,572       (0,553 a 0,592)
+    meso-escala                               0,553       (0,541 a 0,576)
+    centralidade                              0,533       (0,517 a 0,556)
+    estrutura (todas as famílias)             0,738       (0,715 a 0,751)
+    dinheiro                                  0,715       (0,690 a 0,733)
+    estrutura + dinheiro                      0,785       (0,769 a 0,801)
+  ganho do dinheiro sobre a estrutura toda: +0,048 de AUC (de +0,039 a +0,056; positivo em 20 de 20 sorteios)
+  mesma força em 2022 (5 faixas do z; 1 = voto forte mais fraco):
+    faixa 1: com emenda 42,1% perdidos (n = 1.510), sem emenda 69,8% (n = 3.330)
+    faixa 2: com emenda 31,7% perdidos (n = 1.851), sem emenda 59,6% (n = 2.988)
+    faixa 3: com emenda 21,7% perdidos (n = 2.254), sem emenda 47,9% (n = 2.585)
+    faixa 4: com emenda 12,0% perdidos (n = 2.724), sem emenda 37,5% (n = 2.115)
+    faixa 5: com emenda 6,8% perdidos (n = 3.736), sem emenda 27,4% (n = 1.104)
+Leitura:
+- Sem emenda, 53% dos votos fortes de 2022 se perdem; com emenda, 19%. A diferença continua dentro de cada faixa de força.
+- Da estrutura de 2022, a família que melhor prevê a perda é 'peso da ligação em 2022' (AUC 0,72); fora o peso, 'local' (0,58). O dinheiro acrescenta +0,05 de AUC
+  (0,74 -> 0,79).
+
+NOTA: HUB × CRÉDITO — o município que recebe de muitos deputados rende menos voto para cada um?
+  entre os pares com emenda de dose alta (terço maior de R$ por eleitor) que não eram voto forte em 2022,
+  fração que virou voto forte, por número de outros deputados que financiam o município:
+  só ele: 75% (n = 63, poucos pares); 1 a 2: 50% (n = 757); 3 a 5: 45% (n = 2.011); 6 a 10: 45% (n = 1.805); mais de 10: 46% (n = 391)
+  Sem efeito claro: a fração quase não muda entre as faixas com pares suficientes, e o município que recebe
+  de muitos deputados também é maior, o que mistura hub com tamanho.
+
+CONCLUSÕES
+
+1. Voto -> dinheiro (P1): a rede de voto de 2022 prevê onde vai a emenda (melhor pista: fatia 2022, AUC 0,76; estrutura toda: 0,77).
+   50% das ligações de voto forte de 2022 recebem emenda, contra 12% das demais. O modelo nulo da análise 01 confirma.
+2. Link novo (P2): da estrutura de 2022, 'peso da ligação em 2022' é a família que melhor prevê onde nasce o voto forte (AUC 0,67).
+   O dinheiro acrescenta +0,08 de AUC a toda a estrutura (0,71 -> 0,79), positivo em 20 de 20 sorteios.
+3. Mesma força em 2022: a ligação com emenda vira voto forte 3,4 a 8,1 vezes mais que a sem emenda.
+4. Link perdido (P3): com emenda, o deputado perde 19% dos votos fortes de 2022; sem, 53%. O dinheiro acrescenta +0,05 de AUC à estrutura.
+5. Hub × crédito: sem efeito claro.
+6. Ressalva: é associação, não causa. O deputado escolhe onde manda a emenda; se ele manda para onde já espera
+   crescer (aliança com o prefeito, por exemplo), o dinheiro prevê o voto sem causá-lo. A predição mostra que a
+   camada dinheiro traz informação sobre o voto de 2026 que a estrutura da rede de 2022 não tem.
+
+Figuras: resultados/figuras/05_roc.png, 05_familias.png e 05_faixas.png

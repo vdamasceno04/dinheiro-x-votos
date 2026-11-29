@@ -30,7 +30,7 @@ P = painel()
 faixa_s22 = P.groupby("id_camara").s22.transform(lambda s: pd.qcut(s.rank(method="first"), N_FAIXAS, labels=False))
 terco_tamanho = P.groupby("uf").tamanho.transform(lambda s: pd.qcut(s.rank(method="first"), 3, labels=False))
 P["estrato"] = P.id_camara + "_" + faixa_s22.astype(str) + "_" + terco_tamanho.astype(str)
-P["delta_lq"] = P.lq26 - P.lq22
+P["delta_forte"] = P.forte26.astype(int) - P.forte22.astype(int)
 controle = ~P.recebeu
 
 
@@ -54,7 +54,6 @@ def linha(rotulo: str, tratado: pd.Series, y: str = "delta", escala: float = 100
 
 
 tr = P.recebeu
-faixas_lq = pd.cut(P.lq22, [-np.inf, 0.5, 1, 2, 4, np.inf], labels=["< 0,5", "0,5–1", "1–2", "2–4", ">= 4"])
 dose = pd.qcut(P.reais_por_eleitor.where(tr), 3, labels=["baixo", "médio", "alto"])
 limites_dose = P.reais_por_eleitor[tr].quantile([1 / 3, 2 / 3]).round(0).tolist()
 pix = P.valor_pix / P.valor.where(tr)
@@ -71,10 +70,10 @@ linhas = [
     "",
     "1. Efeito médio (ATT)",
     linha("todas as emendas", tr),
-    linha("sensibilidade: índice de reduto", tr, "delta_lq", 1, "lq  "),
+    linha("sensibilidade: ganho de voto forte", tr, "delta_forte"),
     "",
-    "2. Por força em 2022 (índice de reduto 2022)",
-    *[linha(f"lq22 {f}", tr & (faixas_lq == f)) for f in faixas_lq.cat.categories],
+    "2. Por classe da ligação em 2022 (as três da aula 3; ver voto_forte.py)",
+    *[linha(f"{c} em 2022", tr & (P.classe22 == c)) for c in ("rejeição", "indiferente", "favorável")],
     "",
     f"3. Dose: R$ por eleitor (terços: até R$ {limites_dose[0]:.0f}, até R$ {limites_dose[1]:.0f}, acima)",
     *[linha(f"dose {f}", tr & (dose == f)) for f in dose.cat.categories],

@@ -1,0 +1,101 @@
+A REDE DO DINHEIRO NO TEMPO: 2024, 2025 E 2026
+
+Cada ano é uma fotografia da camada dinheiro: há ligação deputado–município quando houve pagamento naquele ano.
+Pares do painel (base.py): 416 deputados, 25 UFs, 150.216 pares deputado × município da UF.
+Ressalvas: 2024 teve eleição municipal (outubro); 2026 vai só até setembro (pagamentos antes do 1º turno).
+
+1. TAMANHO DA REDE EM CADA ANO
+                                                2024               2025               2026
+ligações                                       8.854             16.523             14.942
+deputados                                        381                407                409
+municípios                                     4.260              5.097              5.009
+R$ pago (bi)                                    5,48              11,76               9,44
+municípios por deputado (mediana)                 17                 32                 28
+Pix (pares pagos só neste ano)     80,8% (n = 3.373)  27,7% (n = 7.070)  19,9% (n = 6.366)
+   pares com emenda na janela: 27.155; pagos em 1 ano: 61,9%, em 2 anos: 27,7%, nos 3: 10,4%
+
+Leitura:
+- 2024 é o ano menor (R$ 5,48 bi). 2025 e 2026 têm quase o dobro de ligações. A maior
+  parte dos pares recebe num ano só: a rede muda bastante de um ano para o outro.
+- A base não separa o Pix por ano de pagamento; a fração Pix acima usa só os pares pagos num único ano, em que
+  ela é exata. Nesses pares o Pix cai de 81% (2024) para 20% (2026), mas eles não representam todo o
+  dinheiro do ano (o Pix é pago de uma vez, e por isso aparece mais entre os pares de um ano só): é só um indício.
+
+2. GRAUS E HUBS, CONTRA A REDE ALEATÓRIA G(N, L) SORTEADA EM CADA UF
+   (grau relativo = grau ÷ grau médio do estado; σ/⟨k⟩ = desvio do grau relativo; G(N, L): mesmos deputados do ano,
+   todos os municípios da UF, mesmo número de ligações; 50 sorteios por UF e ano)
+                                        2024  2025  2026
+deputados: σ/⟨k⟩ real                   0,60  0,50  0,51
+deputados: σ/⟨k⟩ acaso                  0,23  0,16  0,17
+municípios: σ/⟨k⟩ real                  0,91  0,69  0,70
+municípios: σ/⟨k⟩ acaso                 0,84  0,59  0,63
+municípios: maior grau relativo real   14,02  7,95  7,22
+municípios: maior grau relativo acaso   6,78  6,64  6,00
+
+Leitura:
+- Em todos os anos os deputados são muito mais desiguais que no acaso (σ/⟨k⟩ de 0,50 a 0,60,
+  contra 0,23 ou menos): uns espalham, outros concentram, todo ano.
+- O maior hub é uma capital: São Paulo em 2024 (14,0× a média do estado), Belo Horizonte em 2026 (7,2×).
+  Fora o maior, a largura do lado dos municípios fica pouco acima do acaso em todos os anos: não há tendência
+  clara nos hubs de um ano para o outro.
+
+3. O DINHEIRO DE CADA ANO CAI ONDE O DEPUTADO JÁ TINHA VOTO FORTE?
+   (acaso = curveball dentro de cada UF, com os graus daquele ano; 200 sorteios; entre colchetes,
+   95% dos sorteios)
+                                             2024                 2025                 2026
+ligações                                    8.854               16.523               14.942
+em voto forte 2022                          59,0%                49,1%                46,9%
+acaso (curveball)             22,1% [21,4%–22,8%]  21,2% [20,8%–21,7%]  21,2% [20,6%–21,9%]
+razão                                        2,67                 2,31                 2,21
+z                                              96                  104                   86
+R$ do ano em voto forte 2022                64,1%                56,4%                56,0%
+
+Leitura:
+- Todo ano o dinheiro cai em voto forte bem acima do acaso, mas a sobreposição cai ao longo do tempo: 59% das
+  ligações em 2024, 49% em 2025 e 47% em 2026 (razão sobre o acaso: 2,67, 2,31 e 2,21).
+- Em 2024, ano de eleição municipal, o dinheiro fica mais na base do deputado; perto da eleição dele, menos.
+
+4. LIGAÇÕES NOVAS: PARES QUE RECEBEM PELA PRIMEIRA VEZ NA JANELA 2024-26
+   (em 2024 não dá para separar as novas: o painel não tem os pagamentos de 2023; o acaso é o curveball só com as
+   ligações novas do ano, que mantém quantas cidades novas cada deputado ganhou e quantos financiadores novos
+   cada cidade ganhou)
+                                   2025                 2026
+ligações                         11.935                6.366
+em voto forte 2022                41,1%                30,6%
+acaso (curveball)   21,1% [20,4%–21,6%]  20,8% [20,0%–21,6%]
+razão                              1,95                 1,47
+z                                    67                   23
+
+Leitura:
+- As cidades que entram na rede de um deputado em 2025 e 2026 estão cada vez menos na base dele: 41% das
+  ligações novas de 2025 e 31% das de 2026 caem em voto forte 2022 (razão sobre o acaso: 1,95 e 1,47).
+- Perto da eleição, o deputado expande o dinheiro para território onde ainda não era forte.
+- O curveball das novas pode pôr uma ligação num par que já recebia antes; como esses pares são mais vezes voto
+  forte, o acaso fica um pouco mais alto, e a comparação é conservadora.
+
+5. DO DINHEIRO AO VOTO: QUAIS LIGAÇÕES VIRARAM VOTO FORTE EM 2026, PELO PRIMEIRO ANO EM QUE O PAR RECEBEU
+   (só pares que NÃO eram voto forte em 2022: 126.012; 'padronizado' = média das 10 faixas do z de
+   2022, com o mesmo peso para todos os grupos, para comparar pares com a mesma força prévia)
+                                    2024   2025   2026    nunca
+pares                              3.629  7.033  4.417  110.933
+viraram voto forte em 2026         29,8%  34,4%  30,1%     5,6%
+mesma força em 2022 (padronizado)  29,2%  34,8%  29,7%     5,6%
+z 2022 mediano                      -6,5   -7,0   -6,4     -6,2
+
+Leitura:
+- Onde o dinheiro chegou, o voto forte nasceu muito mais que onde não chegou (30%, 34% e 30%,
+  contra 6% sem emenda). Com a mesma força em 2022: 29%, 35% e 30%, contra 6%.
+- Junto com o item 4: perto da eleição o deputado leva dinheiro para fora da base, e é nesses lugares que o voto
+  forte novo aparece (a predição de links da análise 05 mede isso com todas as pistas da rede).
+- É associação, não causa: o deputado pode mandar dinheiro para onde já esperava crescer.
+
+CONCLUSÕES
+
+1. A rede do dinheiro muda de um ano para o outro: 62% dos pares recebem num ano só.
+2. Em todos os anos os deputados são muito mais desiguais que no acaso (σ/⟨k⟩ ≈ 0,5 contra ≈ 0,2); o maior hub é sempre uma capital.
+3. O dinheiro sai da base perto da eleição: a fração das ligações em voto forte 2022 cai de 59% (2024) para 47% (2026);
+   entre as ligações novas, de 41% (2025) para 31% (2026). Continua acima do acaso.
+4. Onde o dinheiro chegou, o voto forte de 2026 nasceu mais (29% a 35% com a mesma força em 2022, contra 6%).
+5. Ressalvas: 2024 teve eleição municipal; 2026 vai só até setembro; é associação, não causa.
+
+Figura: resultados/figuras/06_rede_no_tempo.png

@@ -19,8 +19,13 @@ Para usar a rede, **não precisa baixar nada**: as tabelas estão em `dados/proc
 As análises estão em `analises/` (ver [`analises/LEIA-ME.md`](analises/LEIA-ME.md)):
 
 ```bash
-python3 analises/01_dinheiro_segue_voto.py   # o dinheiro segue o voto de 2022? (~2 min)
+python3 analises/01_dinheiro_segue_voto.py   # o dinheiro segue o voto de 2022? (~4 min)
 python3 analises/02_emenda_vira_voto.py      # onde mandou emenda, o deputado ganhou voto? (~2 s)
+python3 analises/03_estrutura.py             # propriedades da rede: graus, hubs, componentes (~1 min)
+python3 analises/04_partidos.py              # colegas de partido e de chapa andam juntos? (~2 min)
+python3 analises/05_predicao_links.py        # predição de links: voto → dinheiro → voto forte (~1 min)
+python3 analises/06_rede_no_tempo.py         # a rede do dinheiro muda perto da eleição? (~5 min)
+python3 analises/07_disputa_cidade.py        # quem manda mais dinheiro ao município ganha mais voto? (~15 s)
 ```
 
 ## TODO
@@ -39,7 +44,7 @@ dados/
   intermediarios/           cache da agregação dos votos (fora do git)
   processados/              tabelas da rede — ver dados/processados/LEIA-ME.md
 scripts/                    download dos dados e construção da rede
-analises/                   base comum (painel, índice de reduto, backbone, modelo nulo) e análises
+analises/                   base comum (painel, voto forte, backbone, modelo nulo) e análises
   resultados/               relatórios gerados pelas análises
 ```
 

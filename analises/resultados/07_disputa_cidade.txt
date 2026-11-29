@@ -1,0 +1,84 @@
+DISPUTA DENTRO DA CIDADE — quem ganha voto quando vários deputados mandam emenda para o mesmo município?
+
+municípios com emenda de deputados do painel: 5.434; com 2 ou mais financiadores: 4.854
+pares deputado × município nesses municípios: 26.575 (4.958 maiores financiadores, 21.617 demais; 96 municípios com empate no maior)
+deputados: 416
+ganho = mudança da fatia do deputado no município de 2022 para 2026, em pontos percentuais (p.p.)
+IC 95% por bootstrap de deputados (1000 reamostragens)
+
+1. MAIOR FINANCIADOR × DEMAIS
+  ganho médio: maior financiador +2,67 p.p.; demais +0,45 p.p.
+  diferença (maior − demais)
+  sem controle                       +2,22 p.p.  [+1,59, +2,87]   n = 4.958 maiores / 21.617 demais
+  mesma força em 2022 (quintil)      +4,33 p.p.  [+3,48, +5,13]   n = 4.958 maiores / 21.617 demais
+  virou voto forte (mesma força)     +26,78 p.p.  [+23,00, +30,65]   n = 1.633 maiores / 13.245 demais
+
+  por quintil da fatia 2022            maior     demais   diferença [IC 95%]
+  1º (0,0% a 0,2%)                     +8,84      +1,47   +7,38 [+5,57, +9,27]
+  2º (0,2% a 0,9%)                     +7,68      +1,44   +6,23 [+4,86, +7,96]
+  3º (0,9% a 2,6%)                     +6,98      +1,34   +5,64 [+4,55, +6,86]
+  4º (2,6% a 7,8%)                     +5,19      +0,74   +4,46 [+3,74, +5,21]
+  5º (7,8% a 83,2%)                    −1,89      −4,73   +2,83 [+1,54, +3,93]
+
+Leitura:
+- Nos municípios disputados, o deputado que manda a maior parte do dinheiro ganha +4,33 p.p.
+  de fatia a mais que os outros financiadores, comparando deputados com a mesma força em 2022.
+- A diferença aparece nos 5 quintis de força e é maior onde o deputado era fraco em 2022.
+- Entre as ligações que não eram voto forte em 2022, a do maior financiador vira voto forte +26,8
+  p.p. mais vezes.
+
+2. MANDAR MAIS QUE OS RIVAIS OU MANDAR MUITO?
+  terço de R$ por eleitor (dose)       maior     demais   diferença com a mesma força [IC 95%]
+  até R$ 27                            +0,39      +0,26   +0,39 [−0,13, +1,01]
+  R$ 27 a 87                           +0,65      +0,40   +0,85 [+0,35, +1,37]
+  acima de R$ 87                       +3,15      +0,84   +4,64 [+3,83, +5,47]
+  mesma força e mesma dose           +3,90 p.p.  [+3,22, +4,58]   n = 4.958 maiores / 21.617 demais
+
+Leitura:
+- Com a mesma força em 2022 e o mesmo R$ por eleitor, o principal financiador ainda ganha +3,90 p.p.
+  a mais: conta mandar mais que os rivais, e não só o valor.
+- Mas a vantagem depende do valor: na dose alta ela é +4,64 p.p.; na dose baixa,
+  +0,39 p.p. (não se distingue de zero).
+  Ser o principal financiador com pouco dinheiro por eleitor quase não faz diferença.
+
+3. MESMO DEPUTADO: CIDADES ONDE É O MAIOR FINANCIADOR × CIDADES ONDE NÃO É
+  deputados que são maior financiador em algumas cidades e não em outras: 406
+  ganho (mesmo deputado e força)     +4,94 p.p.  [+4,26, +5,66]   n = 4.864 maiores / 17.028 demais
+  virou voto forte (idem)            +25,05 p.p.  [+21,91, +28,66]   n = 1.578 maiores / 9.353 demais
+  deputados com as duas situações no mesmo quintil de força: 403
+
+Leitura:
+- O mesmo deputado ganha +4,94 p.p. a mais nas cidades onde é o principal financiador do que nas
+  cidades de mesma força em que também mandou emenda, mas outro mandou mais. Isso tira o que é do deputado
+  (partido, popularidade, ter crescido no estado todo).
+
+4. TAMANHO DA DISPUTA (nº de deputados do painel que mandam emenda ao município)
+  diferença maior − demais, com a mesma força em 2022
+  2 financiadores (805 municípios)   +6,74 p.p.  [+4,97, +8,52]   n = 829 maiores / 781 demais
+  3 a 5 (2.184 municípios)           +4,73 p.p.  [+3,90, +5,63]   n = 2.231 maiores / 6.334 demais
+  6 ou mais (1.865 municípios)       +2,90 p.p.  [+1,97, +3,74]   n = 1.898 maiores / 14.502 demais
+
+Leitura:
+- A vantagem do principal financiador existe com poucos e com muitos rivais, mas diminui quando a disputa cresce:
+  +6,74 p.p. com 2 financiadores e +2,90 p.p. com 6 ou mais.
+
+5. MEDIDA CONTÍNUA: Spearman entre peso relativo e ganho, dentro de cada município
+  municípios com 3 ou mais financiadores: 4.045
+  mediana 0,100; média 0,072; correlação positiva em 55,3% dos municípios (p < 0,001 contra 50%)
+
+Leitura:
+- Dentro do município, quanto maior a parte do dinheiro que o deputado manda, maior tende a ser o ganho dele.
+  A relação é fraca município a município (há muitos outros fatores), mas aparece na maioria deles.
+
+CONCLUSÕES
+
+1. Nos municípios que recebem de vários deputados, o principal financiador ganha +4,33 p.p. de fatia
+   a mais que os outros financiadores com a mesma força em 2022 ([+3,48, +5,13]).
+2. Não é só o valor: com a mesma dose de R$ por eleitor, a vantagem continua (+3,90 p.p.), mas ela
+   se concentra na dose alta (+4,64 p.p.; na dose baixa, +0,39 p.p.).
+3. O mesmo deputado ganha +4,94 p.p. a mais onde é o principal financiador do que onde outro manda mais.
+4. A vantagem diminui quando a disputa cresce: +6,74 p.p. com 2 financiadores, +2,90 p.p. com 6 ou mais.
+5. Ressalva: é associação, não causa. O deputado mais ligado ao município (ao prefeito, por exemplo) pode mandar
+   mais dinheiro e ganhar mais voto pelo mesmo motivo.
+
+Figura: resultados/figuras/07_disputa.png

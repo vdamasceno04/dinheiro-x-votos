@@ -1,0 +1,160 @@
+COLEGAS DE PARTIDO E DE CHAPA ANDAM JUNTOS NA REDE?
+
+Projeção deputado–deputado dentro de cada estado (sem o DF):
+  dinheiro         peso = municípios que os dois financiam
+  voto forte       peso = municípios em que os dois têm voto forte
+Acaso: partidos sorteados de novo entre os deputados do mesmo estado (2.000 sorteios por estado).
+
+1. Fração do peso da projeção que fica entre colegas (todos os estados juntos)
+  dinheiro / partido                 observado  12,5%   acaso  11,3%   razão 1,11   z = +2,9   (acima do acaso; p = 0,0065)
+  dinheiro / chapa (federação)       observado  14,7%   acaso  13,7%   razão 1,07   z = +2,2   (acima do acaso; p = 0,0150)
+  dinheiro / partido 2022            observado  11,7%   acaso  10,7%   razão 1,10   z = +2,3   (acima do acaso; p = 0,0140)
+  voto forte 2026 / partido 2026     observado  11,9%   acaso  11,1%   razão 1,07   z = +1,3   (acima do acaso; p = 0,0960)
+  voto forte 2026 / chapa 2026       observado  13,8%   acaso  13,3%   razão 1,04   z = +0,8   (acima do acaso; p = 0,1965)
+  voto forte 2022 / partido 2022     observado  12,3%   acaso  10,3%   razão 1,19   z = +4,1   (acima do acaso; p < 0,0005)
+  voto forte 2022 / chapa 2022       observado  13,2%   acaso  11,3%   razão 1,16   z = +3,8   (acima do acaso; p = 0,0005)
+  (razão = observado ÷ média dos sorteios; z = quantos desvios dos sorteios o observado fica do acaso)
+
+Nas tabelas por estado, Q é a modularidade da divisão por partido (aula 5). Ela fica negativa até nos sorteios
+porque a projeção não tem auto-laço e os grupos são pequenos: o termo esperado k_i·k_j/2m conta o próprio
+deputado. Por isso a comparação justa é Q obs contra Q acaso, e não contra zero.
+
+2. Por estado — dinheiro, partido
+    deputados  grupos fração obs fração acaso razão   Q obs Q acaso vs acaso
+uf                                                                          
+SP         75      15      13,9%        11,1%  1,26  -0,012  -0,016    acima
+MG         53      14      14,3%        12,7%  1,13  -0,013  -0,018         
+RJ         47      15       9,9%         9,8%  1,01  -0,025  -0,025         
+BA         39      13       8,6%         9,2%  0,94  -0,027  -0,027         
+RS         32      12      11,0%        10,9%  1,01  -0,021  -0,030         
+PR         32      11      12,0%        11,5%  1,05  -0,032  -0,032         
+CE         25      10       8,3%         8,7%  0,95  -0,041  -0,042         
+PE         25      13       6,0%         7,0%  0,86  -0,044  -0,043         
+MA         23      12      22,2%         8,6%  2,58   0,086  -0,046    acima
+GO         19      10       6,8%         7,0%  0,97  -0,057  -0,057         
+SC         17       7      22,2%        19,2%  1,16  -0,053  -0,054         
+PA         17       8      10,5%        11,7%  0,90  -0,061  -0,056         
+AP         13       8       7,5%         8,9%  0,84  -0,087  -0,082         
+PB         12       8       6,4%         7,5%  0,85  -0,090  -0,088         
+ES         10       7       5,6%         6,7%  0,83  -0,106  -0,102         
+MT         10       5      49,3%        33,4%  1,48  -0,051  -0,084         
+PI         10       5      12,1%        17,8%  0,68  -0,101  -0,094   abaixo
+RO          9       4      18,3%        19,5%  0,94  -0,097  -0,094         
+AC          9       5      12,1%        19,3%  0,62  -0,115  -0,098   abaixo
+RN          9       4      16,8%        16,7%  1,01  -0,102  -0,100         
+AL          9       6      14,7%        11,0%  1,33  -0,090  -0,110         
+TO          9       7       5,2%         5,6%  0,94  -0,122  -0,118         
+RR          8       5      27,6%        21,4%  1,29  -0,085  -0,101    acima
+MS          8       5      10,1%        10,7%  0,95  -0,120  -0,118         
+SE          8       6       8,3%         7,2%  1,16  -0,122  -0,123         
+AM          8       5       9,7%        10,8%  0,90  -0,132  -0,130         
+   estados acima do acaso (p < 0,05): 3 de 26; abaixo: 2
+
+3. Por estado — voto forte 2026, chapa 2026
+    deputados  grupos fração obs fração acaso razão   Q obs Q acaso vs acaso
+uf                                                                          
+SP         68      13      14,7%        12,8%  1,15  -0,017  -0,018         
+MG         54      13      15,3%        14,6%  1,05  -0,016  -0,018         
+RJ         45      12      10,7%        10,0%  1,07  -0,017  -0,027         
+BA         39      10      13,1%        13,3%  0,99  -0,032  -0,024         
+PR         30       9      12,9%        14,3%  0,90  -0,042  -0,032         
+RS         29       9      12,8%        12,6%  1,02  -0,034  -0,038         
+CE         25       8      11,9%        12,3%  0,97  -0,042  -0,040         
+MA         23       9       8,8%        12,8%  0,69  -0,062  -0,050   abaixo
+PE         20      10       8,4%         8,4%  1,01  -0,054  -0,050         
+SC         17       6      14,5%        17,0%  0,85  -0,077  -0,060         
+PB         16       6      11,3%        15,0%  0,75  -0,096  -0,061   abaixo
+GO         16       8       5,3%         7,5%  0,70  -0,083  -0,070   abaixo
+PA         15       7      11,0%        10,5%  1,05  -0,063  -0,065         
+PI          9       4      17,4%        22,3%  0,78  -0,116  -0,088   abaixo
+AM          9       4      16,5%        19,5%  0,85  -0,109  -0,114         
+SE          9       4      14,8%        19,4%  0,76  -0,143  -0,103         
+MT          9       5       9,4%        13,8%  0,68  -0,120  -0,113         
+AL          8       4      24,9%        25,3%  0,98  -0,122  -0,112         
+RN          8       3      28,9%        24,9%  1,16  -0,078  -0,096         
+MS          7       4      22,2%        19,1%  1,16  -0,111  -0,121         
+AC          6       2      70,4%        66,2%  1,06  -0,044  -0,065         
+RR          6       3      28,6%        40,3%  0,71  -0,161  -0,121         
+RO          6       3      14,6%        20,0%  0,73  -0,193  -0,146         
+ES          6       4      20,5%        20,0%  1,02  -0,198  -0,177         
+TO          3       3       0,0%         0,0%   nan  -0,439  -0,439         
+   estados acima do acaso (p < 0,05): 0 de 25; abaixo: 4
+
+4. Pares de deputados do mesmo estado (camada dinheiro)
+   jaccard   = municípios financiados em comum ÷ municípios financiados por pelo menos um dos dois
+   território = quanto as votações de 2022 se sobrepõem (0 = votos em lugares diferentes, 1 = mesma distribuição)
+   dist_km   = distância entre os centros das bases eleitorais (mediana)
+                   pares  jaccard  territorio  dist_km
+classe                                                
+mesmo partido        968    0.133       0.358     84.0
+mesma federação      212    0.130       0.302    109.0
+chapas diferentes   7654    0.114       0.339     78.0
+
+   Quantas vezes o par coincide mais no dinheiro do que um par de chapas diferentes:
+                sem controle mesma distância entre as bases mesmo território de voto 2022
+mesmo partido           1,17                           1,14                          1,15
+mesma federação         1,14                           0,97                          0,96
+   (controle: só compara pares do mesmo estado e da mesma faixa — quintil — de distância ou de território)
+   acaso para 'mesmo partido' (partidos sorteados no estado, 300 vezes), 95% dos sorteios entre: 0,96–1,05 (distância) e 0,96–1,05 (território)
+
+5. Comunidades (Louvain) na projeção do dinheiro, por estado (estados com pelo menos 8 deputados)
+   pureza = fração dos deputados que são do partido mais comum da própria comunidade
+   dist = distância mediana (km) entre as bases eleitorais dos pares
+    deputados  comunidades Q louvain Q partido pureza pureza acaso  dist mesma comunidade  dist mesmo partido  dist todos
+uf                                                                                                                       
+SP         75            3     0,059    -0,012  25,3%        25,4%                   45.0                61.0        64.0
+MG         53            4     0,068    -0,013  30,2%        30,6%                  164.0               212.0       199.0
+RJ         47            3     0,024    -0,025  25,5%        25,8%                   16.0                17.0        19.0
+BA         39            4     0,040    -0,027  30,8%        27,4%                  106.0               159.0       137.0
+RS         32            2     0,011    -0,021  28,1%        26,5%                   85.0               111.0       100.0
+PR         32            3     0,051    -0,032  31,2%        29,2%                   98.0               171.0       141.0
+CE         25            3     0,027    -0,041  32,0%        28,2%                   67.0                68.0        85.0
+PE         25            2     0,013    -0,044  20,0%        22,8%                   81.0                88.0        76.0
+MA         23            2     0,205     0,086  39,1%        25,2%                   85.0                93.0        89.0
+GO         19            2     0,003    -0,057  21,1%        24,5%                   54.0                70.0        54.0
+SC         17            2     0,018    -0,053  41,2%        41,8%                   74.0               104.0        95.0
+PA         17            2     0,006    -0,061  29,4%        32,0%                  144.0               273.0       254.0
+AP         13            2     0,014    -0,087  30,8%        31,8%                   20.0                23.0        23.0
+PB         12            2     0,002    -0,090  41,7%        29,9%                   74.0                76.0        78.0
+ES         10            1     0,000    -0,106  20,0%        20,0%                   38.0                52.0        38.0
+MT         10            1     0,000    -0,051  60,0%        60,0%                  162.0               162.0       162.0
+PI         10            1     0,000    -0,101  40,0%        40,0%                   85.0                94.0        85.0
+RO          9            1     0,000    -0,097  33,3%        33,3%                  118.0               114.0       118.0
+AC          9            1     0,000    -0,115  44,4%        44,4%                   42.0                91.0        42.0
+RN          9            1     0,000    -0,102  33,3%        33,3%                   27.0                37.0        27.0
+AL          9            1     0,000    -0,090  33,3%        33,3%                   37.0                54.0        37.0
+TO          9            2     0,004    -0,122  33,3%        32,5%                   66.0                80.0       121.0
+RR          8            1     0,000    -0,085  50,0%        50,0%                   15.0                18.0        15.0
+MS          8            1     0,000    -0,120  25,0%        25,0%                   50.0                82.0        50.0
+SE          8            1     0,000    -0,122  25,0%        25,0%                   21.0                34.0        21.0
+AM          8            1     0,000    -0,132  25,0%        25,0%                  142.0               195.0       142.0
+
+   média ponderada pelos deputados: Q louvain 0,036, Q partido -0,041; pureza 30,4% contra 29,3% no acaso
+   distância entre bases: mesma comunidade 78 km, mesmo partido 104 km, qualquer par 96 km
+
+CONCLUSÕES
+
+1. Dinheiro e partido: colegas de partido financiam os mesmos municípios 1,11× o que o acaso daria
+   (12,5% do peso da projeção fica entre colegas; ao acaso, 11,3%). É um efeito pequeno e
+   concentrado: só 3 dos 26 estados ficam acima do acaso sozinhos (com 26 testes, 1 ou 2
+   passariam por sorte; o resultado firme é o nacional). O maior caso é o MA, puxado pelo PL:
+   os 5 deputados do PL-MA têm, por par, 21 municípios financiados em comum, contra
+   5 entre dois deputados quaisquer do estado.
+2. Não é só geografia: comparando pares do mesmo estado com bases à mesma distância, colegas de partido ainda
+   coincidem 1,14× mais que pares de chapas diferentes (1,15× com o mesmo território de voto).
+   Com partidos sorteados, essa razão fica entre 0,96 e 1,05: o efeito do partido é real, embora pequeno.
+3. A federação não junta: parceiros de federação de partidos diferentes coincidem 0,97× (mesma distância)
+   e 0,96× (mesmo território) — igual a pares de chapas diferentes.
+4. Voto: colegas de chapa em 2026 têm voto forte nos mesmos municípios 1,04× o acaso, o que é
+   indistinguível do acaso. Nenhum estado fica acima e 4 ficam abaixo (MA, PB, GO, PI). Isso sugere colegas que dividem o território
+   nesses estados, mas é sinal fraco: 1 ou 2 estados ficariam abaixo por sorte.
+   Em 2022 a sobreposição foi um pouco maior (1,16× por chapa).
+5. Comunidades: a rede de co-financiamento é pouco modular (Q médio 0,036; em 11 dos 26 estados
+   o Louvain não acha mais de uma comunidade). As comunidades que existem não seguem partido (pureza
+   30,4%, contra 29,3% com partidos sorteados). Elas seguem região: pares da mesma comunidade têm bases a
+   78 km (mediana), contra 96 km de um par qualquer e 104 km de colegas de partido. Em MG, as três
+   maiores comunidades desenham o sul, o norte/centro e o leste do estado.
+6. Em resumo: a emenda individual é decisão regional e de cada deputado. O partido pesa pouco (~10% acima do
+   acaso, em poucos estados) e a federação não pesa.
+
+Figuras: resultados/figuras/04_colegas_por_uf.png e 04_mapa_MG.png
