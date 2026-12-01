@@ -12,15 +12,15 @@ A REDE DE VOTO FORTE 2022 (base das pistas de estrutura)
   AC          9          22        55                     5  0,299
   AL         10         102       258                     6  0,300
   AM         10          62       244                     4  0,171
-  BA         45         417      2706                     7  0,233
-  CE         34         184      1106                     5  0,255
+  BA         45         417      2706                     7  0,231
+  CE         34         184      1106                     5  0,257
   ES         10          78       206                     5  0,275
-  GO         20         246      1004                     8  0,232
-  MA         32         217      1151                     8  0,249
-  MG         65         853      5679                     7  0,368
+  GO         20         246      1004                     8  0,234
+  MA         32         217      1151                     7  0,246
+  MG         65         853      5679                     7  0,369
   MS          8          79       226                     5  0,244
   MT         13         142       383                     6  0,349
-  PA         18         144       709                     4  0,279
+  PA         18         144       709                     4  0,278
   PB         16         223       645                     7  0,326
   PE         27         185       902                     5  0,268
   PI         11         224       636                     7  0,269
@@ -29,8 +29,8 @@ A REDE DE VOTO FORTE 2022 (base das pistas de estrutura)
   RN          9         167       312                     8  0,374
   RO          9          52       113                     4  0,352
   RR          9          15        45                     4  0,341
-  RS         35         497      3574                     7  0,228
-  SC         21         295      1428                     5  0,352
+  RS         35         497      3574                     7  0,215
+  SC         21         295      1428                     4  0,346
   SE         12          75       236                     7  0,266
   SP         90         645      7199                     6  0,263
   TO         11         139       369                     6  0,308
@@ -60,7 +60,7 @@ P1. VOTO -> DINHEIRO: a rede de voto de 2022 prevê onde vai a emenda?
     Katz                                      0,596    +
     ligação preferencial                      0,562    +
   meso-escala
-    mesma comunidade (Louvain)                0,585    +
+    mesma comunidade (Louvain)                0,583    +
   centralidade
     PageRank do município                     0,561    +
 
@@ -69,7 +69,7 @@ P1. VOTO -> DINHEIRO: a rede de voto de 2022 prevê onde vai a emenda?
     peso da ligação em 2022                   0,765       (0,738 a 0,782)
     local                                     0,623       (0,607 a 0,647)
     global                                    0,603       (0,576 a 0,628)
-    meso-escala                               0,584       (0,575 a 0,595)
+    meso-escala                               0,582       (0,573 a 0,595)
     centralidade                              0,563       (0,556 a 0,571)
     estrutura (todas as famílias)             0,769       (0,746 a 0,784)
 
@@ -110,9 +110,9 @@ P2. LINK NOVO: o que prevê onde nasce o voto forte de 2026?
     peso da ligação em 2022                   0,669       (0,636 a 0,685)
     local                                     0,634       (0,601 a 0,658)
     global                                    0,632       (0,597 a 0,669)
-    meso-escala                               0,541       (0,527 a 0,556)
+    meso-escala                               0,542       (0,527 a 0,557)
     centralidade                              0,502       (0,479 a 0,515)
-    estrutura (todas as famílias)             0,711       (0,678 a 0,735)
+    estrutura (todas as famílias)             0,711       (0,679 a 0,735)
     dinheiro                                  0,686       (0,669 a 0,707)
     estrutura + dinheiro                      0,793       (0,762 a 0,817)
   ganho do dinheiro sobre a estrutura toda: +0,082 de AUC (de +0,064 a +0,100; positivo em 20 de 20 sorteios)
@@ -160,7 +160,7 @@ P3. LINK PERDIDO: o que prevê onde o voto forte de 2022 se perde em 2026?
     Katz                                      0,523    −
     ligação preferencial                      0,521    +
   meso-escala
-    mesma comunidade (Louvain)                0,555    −
+    mesma comunidade (Louvain)                0,552    −
   centralidade
     PageRank do município                     0,537    +
   dinheiro
@@ -173,12 +173,12 @@ P3. LINK PERDIDO: o que prevê onde o voto forte de 2022 se perde em 2026?
     peso da ligação em 2022                   0,723       (0,695 a 0,741)
     local                                     0,580       (0,549 a 0,608)
     global                                    0,572       (0,553 a 0,592)
-    meso-escala                               0,553       (0,541 a 0,576)
+    meso-escala                               0,551       (0,535 a 0,573)
     centralidade                              0,533       (0,517 a 0,556)
     estrutura (todas as famílias)             0,738       (0,715 a 0,751)
     dinheiro                                  0,715       (0,690 a 0,733)
     estrutura + dinheiro                      0,785       (0,769 a 0,801)
-  ganho do dinheiro sobre a estrutura toda: +0,048 de AUC (de +0,039 a +0,056; positivo em 20 de 20 sorteios)
+  ganho do dinheiro sobre a estrutura toda: +0,048 de AUC (de +0,039 a +0,057; positivo em 20 de 20 sorteios)
   mesma força em 2022 (5 faixas do z; 1 = voto forte mais fraco):
     faixa 1: com emenda 42,1% perdidos (n = 1.510), sem emenda 69,8% (n = 3.330)
     faixa 2: com emenda 31,7% perdidos (n = 1.851), sem emenda 59,6% (n = 2.988)
@@ -193,7 +193,7 @@ Leitura:
 NOTA: HUB × CRÉDITO — o município que recebe de muitos deputados rende menos voto para cada um?
   entre os pares com emenda de dose alta (terço maior de R$ por eleitor) que não eram voto forte em 2022,
   fração que virou voto forte, por número de outros deputados que financiam o município:
-  só ele: 75% (n = 63, poucos pares); 1 a 2: 50% (n = 757); 3 a 5: 45% (n = 2.011); 6 a 10: 45% (n = 1.805); mais de 10: 46% (n = 391)
+  só ele: 75% (n = 63, poucos pares); 1 a 2: 50% (n = 757); 3 a 5: 45% (n = 2.011); 6 a 10: 45% (n = 1.804); mais de 10: 46% (n = 391)
   Sem efeito claro: a fração quase não muda entre as faixas com pares suficientes, e o município que recebe
   de muitos deputados também é maior, o que mistura hub com tamanho.
 

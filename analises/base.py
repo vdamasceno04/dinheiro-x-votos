@@ -7,7 +7,16 @@ Uso (os scripts em analises/ importam direto):
 
 Ver analises/LEIA-ME.md para as definições.
 """
+import os
+import sys
 from pathlib import Path
+
+# Reprodutibilidade: o Python sorteia a ordem dos conjuntos de texto a cada execução (PYTHONHASHSEED), o que muda
+# empates em tabelas e a ordem dos nós que o Louvain percorre. Ao rodar um script de analises/, reinicia o
+# interpretador com a ordem fixa; assim rodar de novo dá exatamente os mesmos números.
+if os.environ.get("PYTHONHASHSEED") != "0" and sys.argv and sys.argv[0].endswith(".py"):
+    os.environ["PYTHONHASHSEED"] = "0"
+    os.execv(sys.executable, [sys.executable, *sys.argv])
 
 import numpy as np
 import pandas as pd

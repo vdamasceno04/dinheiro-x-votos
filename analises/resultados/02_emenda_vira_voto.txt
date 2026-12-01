@@ -7,30 +7,30 @@ estrato = deputado × decil da fatia 2022 × terço de tamanho do município; AT
    ganho médio sem emenda:  +0.04 p.p.
 
 1. Efeito médio (ATT)
-   todas as emendas                        +2.25 p.p.  [+1.97, +2.54]   n=25,299
-   sensibilidade: ganho de voto forte     +23.03 p.p.  [+21.47, +24.62]   n=25,299
+   todas as emendas                        +2.25 p.p.  [+1.97, +2.54]   n=25,298
+   sensibilidade: ganho de voto forte     +23.03 p.p.  [+21.48, +24.62]   n=25,298
 
 2. Por classe da ligação em 2022 (as três da aula 3; ver voto_forte.py)
-   rejeição em 2022                        +2.10 p.p.  [+1.81, +2.43]   n=11,303
+   rejeição em 2022                        +2.10 p.p.  [+1.81, +2.43]   n=11,302
    indiferente em 2022                     +2.15 p.p.  [+1.85, +2.49]   n=3,124
    favorável em 2022                       +2.44 p.p.  [+2.01, +2.88]   n=10,872
 
 3. Dose: R$ por eleitor (terços: até R$ 28, até R$ 90, acima)
-   dose baixo                              +0.43 p.p.  [+0.35, +0.51]   n=8,742
+   dose baixo                              +0.43 p.p.  [+0.35, +0.51]   n=8,743
    dose médio                              +1.28 p.p.  [+1.08, +1.47]   n=8,503
-   dose alto                               +5.27 p.p.  [+4.57, +5.96]   n=8,054
+   dose alto                               +5.27 p.p.  [+4.57, +5.97]   n=8,052
 
 4. Forma de transferência (>= 50% do valor)
    mais emenda Pix                         +2.83 p.p.  [+2.38, +3.30]   n=8,096
-   mais com finalidade definida            +1.98 p.p.  [+1.75, +2.23]   n=17,203
+   mais com finalidade definida            +1.98 p.p.  [+1.75, +2.24]   n=17,202
 
 5. Momento do pagamento
    > 50% pago em 2026 (ano da eleição)     +2.55 p.p.  [+2.19, +2.91]   n=8,563
-   <= 50% pago em 2026                     +2.10 p.p.  [+1.80, +2.41]   n=16,736
+   <= 50% pago em 2026                     +2.10 p.p.  [+1.79, +2.41]   n=16,735
    nada pago em 2026                       +0.88 p.p.  [+0.68, +1.09]   n=11,543
 
 6. Resultado do deputado em 2026
-   eleito por qp                           +2.45 p.p.  [+2.05, +2.91]   n=15,107
+   eleito por qp                           +2.45 p.p.  [+2.05, +2.91]   n=15,106
    suplente                                +1.54 p.p.  [+1.13, +2.01]   n=6,112
    eleito por média                        +3.02 p.p.  [+2.16, +4.15]   n=3,124
    não eleito                              +1.28 p.p.  [+0.83, +1.77]   n=956

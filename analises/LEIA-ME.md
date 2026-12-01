@@ -205,10 +205,14 @@ demais, no ganho de fatia de 2022 para 2026 (IC 95% por bootstrap de deputados).
 
 Figura: `07_disputa.png`.
 
-## Próximos passos sugeridos
+## Reprodutibilidade
 
+Rodar de novo dá exatamente os mesmos números: os sorteios usam semente fixa e `base.py` fixa a ordem dos
+conjuntos de texto do Python (`PYTHONHASHSEED=0`), que mudaria empates em tabelas e as comunidades do Louvain.
+
+## Trabalhos futuros
+
+- **Prefeito aliado:** cruzar com o partido do prefeito eleito em 2024 (TSE) para separar o efeito da emenda do
+  efeito da aliança local. É o principal passo para ir de associação a causa.
 - **Placebo:** a emenda do deputado X mexe no voto de *outros* deputados no mesmo município? Se mexer em todo mundo,
   o efeito é do município (prefeito, ciclo local) e não da emenda.
-- **Prefeito aliado:** cruzar com o partido do prefeito eleito em 2024 (TSE) para separar o efeito da emenda do
-  efeito da aliança local.
-- **Municípios disputados:** número de deputados que financiam × número efetivo de candidatos (1/Σs²).

@@ -353,7 +353,7 @@ txt += [
 def pureza(rotulos: np.ndarray, comunidades: np.ndarray) -> float:
     """Fração dos deputados que pertencem ao partido mais comum da própria comunidade."""
     t = pd.crosstab(comunidades, rotulos)
-    return t.max(1).sum() / t.values.sum()
+    return t.max(axis=1).sum() / t.values.sum()
 
 
 linhas_c = []

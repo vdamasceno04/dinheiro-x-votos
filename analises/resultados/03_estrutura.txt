@@ -36,7 +36,7 @@ Leitura: as pontes entre estados são de dois tipos.
 - DF → GO (72,4% do valor que sai da UF): o DF não tem prefeitura, então o dinheiro 'municipal'
   dos deputados do DF vai para as cidades do entorno, em Goiás.
 - Outros estados → RS: 64 ligações de 38 deputados, 78,9% pagos em 2024. Os destinos
-  (Porto Alegre, São Leopoldo, Canoas, Lajeado, Eldorado Do Sul, Farroupilha) coincidem com as enchentes de maio de 2024.
+  (Porto Alegre, São Leopoldo, Canoas, Lajeado, Eldorado Do Sul, Encantado) coincidem com as enchentes de maio de 2024.
 
 GRAUS — comparados com a rede aleatória G(N, L) sorteada em cada estado (aula 3)
 (só ligações dentro da UF; municípios sem ligação entram com grau 0; 50 sorteios por estado)
@@ -114,31 +114,31 @@ Deputados que mais concentram (menor grau, entre os que mandaram pelo menos R$ 5
 id_camara                                                                          
 220714             Adail Filho  AM     MDB           4   70.6      17.65      45,0%
 220582          Daniel Barbosa  AL      PP           8   70.4       8.80      89,4%
-220540              Duda Ramos  RR    PODE           9   81.8       9.09      63,3%
 220653            Fábio Teruel  SP     MDB           9   86.1       9.57      33,2%
-204479               Nicoletti  RR      PL          10   75.5       7.55      44,7%
-160601     Pr. Marco Feliciano  SP      PL          10   81.4       8.14      43,2%
+220540              Duda Ramos  RR    PODE           9   81.8       9.09      63,3%
 220578               Josenildo  AP     PDT          10   71.7       7.17      29,3%
+160601     Pr. Marco Feliciano  SP      PL          10   81.4       8.14      43,2%
+204479               Nicoletti  RR      PL          10   75.5       7.55      44,7%
 220686                  Duarte  MA  AVANTE          12   64.8       5.40      54,4%
 180214            Pastor Diniz  RR   UNIÃO          13   53.4       4.10      40,9%
 160591         Vinicius Gurgel  AP      PL          13   63.1       4.85      39,1%
 
 Municípios que recebem de mais deputados (maior grau):
-                          nome  uf  deputados  R$ mi eleitores*  R$/eleitor
-cd_ibge                                                                    
-3550308              São Paulo  SP         51  156.8  5.910.089        27.0
-4314902           Porto Alegre  RS         41   90.0    724.120       124.0
-3106200         Belo Horizonte  MG         34   98.6  1.314.245        75.0
-3522208   Itapecerica Da Serra  SP         33   38.9     78.810       494.0
-3518800              Guarulhos  SP         32   52.1    617.601        84.0
-4305108          Caxias Do Sul  RS         29   42.4    231.214       184.0
-3543402         Ribeirão Preto  SP         29   45.7    296.199       154.0
-3168606          Teófilo Otoni  MG         28   40.3     67.189       599.0
-3543907              Rio Claro  SP         28   19.6     98.320       199.0
-3549805  São José Do Rio Preto  SP         27   23.4    226.013       103.0
-  4 dos 27 municípios de maior grau são capitais. O grau depende do tamanho da bancada (SP tem 70
+                         nome  uf  deputados  R$ mi eleitores*  R$/eleitor
+cd_ibge                                                                   
+3550308             São Paulo  SP         51  156.8  5.910.089        27.0
+4314902          Porto Alegre  RS         41   90.0    724.120       124.0
+3106200        Belo Horizonte  MG         34   98.6  1.314.245        75.0
+3522208  Itapecerica Da Serra  SP         33   38.9     78.810       494.0
+3518800             Guarulhos  SP         32   52.1    617.601        84.0
+3543402        Ribeirão Preto  SP         29   45.7    296.199       154.0
+4305108         Caxias Do Sul  RS         29   42.4    231.214       184.0
+3168606         Teófilo Otoni  MG         28   40.3     67.189       599.0
+3543907             Rio Claro  SP         28   19.6     98.320       199.0
+3556206              Valinhos  SP         27   13.8     61.627       224.0
+  3 dos 27 municípios de maior grau são capitais. O grau depende do tamanho da bancada (SP tem 70
   cadeiras, RR tem 8); em fração dos deputados do estado que mandaram emenda para ela, a capital fica assim:
-  Boa Vista 100,0%, Natal 100,0%, Rio Branco 88,9%, Porto Velho 88,9%, Campo Grande 87,5%, Porto Alegre 87,5%, João Pessoa 83,3%, Goiânia 78,9%, Macapá 76,9%, Curitiba 71,9%, São Paulo 65,3%, Florianópolis 64,7%, Belo Horizonte 64,2%, Cuiabá 60,0%, Fortaleza 60,0%, Maceió 55,6%, Palmas 55,6%, Vitória 50,0%, Manaus 50,0%, Aracaju 50,0%, Belém 47,1%, Teresina 40,0%, Recife 36,0%, Rio De Janeiro 31,9%, Salvador 30,8%, São Luís 13,0%
+  Natal 100,0%, Boa Vista 100,0%, Rio Branco 88,9%, Porto Velho 88,9%, Campo Grande 87,5%, Porto Alegre 87,5%, João Pessoa 83,3%, Goiânia 78,9%, Macapá 76,9%, Curitiba 71,9%, São Paulo 65,3%, Florianópolis 64,7%, Belo Horizonte 64,2%, Cuiabá 60,0%, Fortaleza 60,0%, Maceió 55,6%, Palmas 55,6%, Vitória 50,0%, Manaus 50,0%, Aracaju 50,0%, Belém 47,1%, Teresina 40,0%, Recife 36,0%, Rio De Janeiro 31,9%, Salvador 30,8%, São Luís 13,0%
 
 Municípios que mais recebem em R$:
                        nome  uf  deputados  R$ mi eleitores*  R$/eleitor
@@ -180,7 +180,7 @@ cd_ibge
 3507605     Bragança Paulista  SP     86.863                20
 3522208  Itapecerica Da Serra  SP     78.810                20
 3526704                  Leme  SP     45.661                19
-3509502              Campinas  SP    557.621                18
+3519709                Ibiúna  SP     39.504                18
 3548807    São Caetano Do Sul  SP    102.523                18
 
 Camada voto forte 2026 — deputados com mais municípios de voto forte:
